@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Restaurante Gestión Pro</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header>
+        <h1>Gestión de Restaurante</h1>
+        <nav>
+            <button type="button" onclick="showSection('inventario')">Inventario</button>
+            <button type="button" onclick="showSection('platillos')">Platillos</button>
+            <button type="button" onclick="showSection('ventas')">Ventas</button>
+        </nav>
+    </header>
+
+    <main>
+        <section id="inventario">
+            <h2>Inventario de Insumos</h2>
+            <form id="form-insumo">
+                <input type="text" id="insumo-nombre" placeholder="Nombre (ej: Harina, Carne)" required>
+                <div class="row">
+                    <input type="number" id="insumo-cantidad" placeholder="Cantidad" step="0.01" required>
+                    <select id="insumo-unidad">
+                        <option value="unidades">Unidades</option>
+                        <option value="gramos">Gramos (g)</option>
+                        <option value="ml">Mililitros (ml)</option>
+                    </select>
+                </div>
+                <button type="submit">Registrar Compra</button>
+            </form>
+            
+            <table>
+                <thead>
+                    <tr>
+                        <th>Insumo</th>
+                        <th>Stock Actual</th>
+                        <th>Unidad</th>
+                        <th>Estado</th> <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody id="tabla-inventario"></tbody>
+            </table>
+        </section>
+
+        <section id="platillos" style="display:none;">
+            <h2>Gestión de Platillos</h2>
+            <form id="form-platillo">
+                <input type="text" id="platillo-nombre" placeholder="Nombre del plato" required>
+                <input type="number" id="platillo-precio" placeholder="Precio de venta ($)" required>
+                
+                <div id="lista-ingredientes-platillo">
+                    </div>
+                
+                <button type="button" onclick="agregarInputIngrediente()" style="background: #2980b9; margin-top: 10px;">+ Añadir Ingrediente</button>
+                <button type="submit" style="margin-top: 10px;">Guardar Platillo</button>
+            </form>
+
+            <h3>Platillos Registrados</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Plato</th>
+                        <th>Precio</th>
+                        <th>Ingredientes</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody id="tabla-platillos"></tbody>
+            </table>
+        </section>
+
+        <section id="ventas" style="display:none;">
+            <h2>Registro de Ventas</h2>
+            <div class="venta-container">
+                <select id="select-platillo"></select>
+                <button onclick="registrarVenta()">Realizar Venta</button>
+            </div>
+            
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 20px; border-bottom: 2px solid #f1f5f9; padding-bottom: 10px;">
+                <h3>Ventas del Día: <span id="total-dia">$0</span></h3>
+                <button onclick="limpiarTodoElHistorial()" class="btn-delete">Vaciar Todo el Historial</button>
+            </div>
+            
+            <ul id="historial-ventas" style="padding: 0; margin-top: 20px;">
+                </ul>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
